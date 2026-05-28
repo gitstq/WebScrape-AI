@@ -1,0 +1,101 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webscrape-ai"
+version = "1.0.0"
+description = "🚀 Intelligent Web Content Scraper & Markdown Converter for LLMs"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "WebScrape AI Team", email = "hello@webscrape-ai.dev"}
+]
+keywords = ["web-scraper", "markdown", "llm", "crawler", "ai", "content-extraction"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Markup",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=4.9.0",
+    "html2text>=2024.2.26",
+    "markdownify>=0.11.6",
+    "aiohttp>=3.9.0",
+    "aiofiles>=23.2.0",
+    "click>=8.1.0",
+    "rich>=13.7.0",
+    "pydantic>=2.5.0",
+    "python-dateutil>=2.8.0",
+    "urllib3>=2.1.0",
+    "charset-normalizer>=3.3.0",
+    "readability-lxml>=0.8.1",
+    "trafilatura>=1.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.7.0",
+    "pre-commit>=3.5.0",
+]
+all = [
+    "playwright>=1.40.0",
+    "selenium>=4.15.0",
+    "pillow>=10.1.0",
+]
+
+[project.scripts]
+webscrape-ai = "webscrape_ai.cli:main"
+wscrape = "webscrape_ai.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gitstq/WebScrape-AI"
+Documentation = "https://github.com/gitstq/WebScrape-AI#readme"
+Repository = "https://github.com/gitstq/WebScrape-AI"
+Issues = "https://github.com/gitstq/WebScrape-AI/issues"
+Changelog = "https://github.com/gitstq/WebScrape-AI/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["webscrape_ai"]
+
+[tool.setuptools.package-data]
+webscrape_ai = ["py.typed"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39', 'py310', 'py311', 'py312']
+include = '\.pyi?$'
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v"
